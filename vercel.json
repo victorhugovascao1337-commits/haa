@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    { "source": "/havan_review/review/index", "destination": "/api/reviews" },
+    { "source": "/customer/section/load", "destination": "/api/empty" },
+    { "source": "/customer/section/load/:rest*", "destination": "/api/empty" },
+    { "source": "/amcookie/:rest*", "destination": "/api/empty" },
+    { "source": "/rest/V1/:rest*", "destination": "/api/empty" },
+    { "source": "/havanga4/:rest*", "destination": "/api/empty" }
+  ],
+  "functions": {
+    "api/reviews.js": {
+      "includeFiles": "reviews/**"
+    }
+  }
+}
