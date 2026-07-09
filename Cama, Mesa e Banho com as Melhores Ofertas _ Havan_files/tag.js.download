@@ -1,0 +1,73 @@
+(function(window){document.addEventListener('DOMContentLoaded',function(){CREATE_ELEMENT.generalDiv();CREATE_ELEMENT.iframeWidgetDiv();CREATE_ELEMENT.iframeWidget();CREATE_ELEMENT.style();CONFIGURATION.showFloatingButton=(CONFIGURATION.tag.floating_button.show||(typeof CONFIGURATION.tag.floating_button==='object'&&!('show' in CONFIGURATION.tag.floating_button)))
+if(CONFIGURATION.showFloatingButton){ALTUBOTS.showButton()}
+UTILS.adjustWidgetOnScreen();window.addEventListener('resize',function(){UTILS.adjustWidgetOnScreen()})});var CONFIGURATION={tag:{"floating_button":{"show":!1,"type":"default","default":{"color":"#0c3bdd"}},"measurements":{"widget":{"width":{"value":"450","unit":"PX"},"height":{"value":"600","unit":"PX"}},"spacing":{"margin_bottom":{"value":"10","unit":"PX"},"margin_right":{"value":"10","unit":"PX"}}},"status":"published","urls":{"publish":"https:\/\/prime.altubots.com\/tag\/havan\/be5dcdeafde942aa8ba1bc2b\/tag.js","preview":"https:\/\/prime.altubots.com\/tag\/havan\/be5dcdeafde942aa8ba1bc2b\/preview.js"}},chatBot:'//prime.altubots.com/chats/havan/be5dcdeafde942aa8ba1bc2b/index.html',showFloatingButton:!0,protocol:(location.protocol==='https:')?'https:':'http:'};var CREATE_ELEMENT={generalDiv:function(){UTILS.createElement('div',{'class':'smk-altu-a-content','style':'opacity: 1 !important; visibility: visible !important; z-index: 999999999999999999999999999999999'}).appendTo(document.body)},iframeWidgetDiv:function(){UTILS.createElement('div',{'class':'smk-altu-chat-box','style':'opacity: 0; display: none'}).appendTo(SELECTOR.generalDiv())},iframeWidget:function(){UTILS.createElement('iframe',{'id':'smk-altu-iframe-bot','width':'100%','height':'100%','style':'border: 0; border-radius: 15px'}).appendTo(SELECTOR.iframeWidgetDiv())},style:function(){UTILS.createElement('style').html((CONFIGURATION.tag.floating_button&&CONFIGURATION.tag.floating_button.type==='custom'?STYLE['.smk-altu-button-chat']('custom'):STYLE['.smk-altu-button-chat']('default')+STYLE['.smk-altu-icon-chat'])+STYLE['.smk-altu-chat-box']).appendTo(SELECTOR.generalDiv())},buttonDiv:function(){UTILS.createElement('div',{'class':'smk-altu-button-chat'}).appendTo(SELECTOR.generalDiv())},customButtonIframe:function(){UTILS.createElement('iframe',{'class':'custom-iframe-button','frameborder':'0','scrolling':'no','width':CONFIGURATION.tag.floating_button.custom.icon_width.value+CONFIGURATION.tag.floating_button.custom.icon_width.unit,'height':CONFIGURATION.tag.floating_button.custom.icon_height.value+CONFIGURATION.tag.floating_button.custom.icon_height.unit,'src':CONFIGURATION.tag.floating_button.custom.icon_url}).appendTo(SELECTOR.buttonDiv())},defaultButtonImg:function(){UTILS.createElement('img',{'src':'https://altuclients.s3.sa-east-1.amazonaws.com/smarkio/assets/overlay-assets/comments.svg','class':'smk-altu-icon-chat','style':'opacity: 1'}).appendTo(SELECTOR.buttonDiv())}};var SELECTOR={iframeWidgetDiv:function(){return document.querySelector('.smk-altu-chat-box')},iframeWidget:function(){return document.querySelector('#smk-altu-iframe-bot')},buttonDiv:function(){return document.querySelector('.smk-altu-button-chat')},generalDiv:function(){return document.querySelector('.smk-altu-a-content')},};var UTILS={setAttributes:function(element,attrs){for(var key in attrs){element.setAttribute(key,attrs[key])}},createElement:function(htmlTag,attributes=null){var createdElement=document.createElement(htmlTag);if(attributes){UTILS.setAttributes(createdElement,attributes)}
+var actions={html:function(element){createdElement.innerHTML=element;return{appendTo:actions.appendTo}},appendTo:function(element){element.appendChild(createdElement)}}
+return actions},mobileDetect:function(){return[/Android/i,/webOS/i,/iPhone/i,/iPod/i,/BlackBerry/i,/Windows Phone/i].some(function(toMatchItem){return navigator.userAgent.match(toMatchItem)})},adjustWidgetOnScreen:function(){var height=UTILS.startWidgetDimensions();var heightAdjustForTransitionEffect=SELECTOR.iframeWidgetDiv().style.display==='none'?25:0;var chatHeight=window.innerHeight<=height.heightValue?window.innerHeight:height.heightValue;SELECTOR.iframeWidgetDiv().style.height=chatHeight-heightAdjustForTransitionEffect+height.heightUnit;if(UTILS.mobileDetect()){SELECTOR.iframeWidgetDiv().style.height=window.innerHeight+'px'
+SELECTOR.iframeWidgetDiv().style.width=window.innerWidth+'px';SELECTOR.iframeWidgetDiv().style.right='0px';SELECTOR.iframeWidgetDiv().style.bottom='0px';SELECTOR.iframeWidgetDiv().style.borderRadius='0px'}},startWidgetDimensions:function(){var widthWindow=window.innerWidth;var widthValue=CONFIGURATION.tag.measurements.widget.width.value;var widthUnit=CONFIGURATION.tag.measurements.widget.width.unit;widthValue=widthUnit==='%'?widthValue>100?100:widthValue:widthWindow<=widthValue?widthWindow:widthValue;SELECTOR.iframeWidgetDiv().style.width=widthValue+widthUnit;var heightWindow=window.innerHeight;var heightValue=CONFIGURATION.tag.measurements.widget.height.value;var heightUnit=CONFIGURATION.tag.measurements.widget.height.unit;heightValue=heightUnit==='%'?heightValue>100?100:heightValue:heightWindow<=heightValue?heightWindow:heightValue;SELECTOR.iframeWidgetDiv().style.height=heightValue+heightUnit;return{heightValue:heightValue,heightUnit:heightUnit}},openIframe:function(){SELECTOR.iframeWidgetDiv().style.display='unset'
+SELECTOR.buttonDiv().style.opacity='0'
+SELECTOR.iframeWidget().setAttribute('src',CONFIGURATION.protocol+CONFIGURATION.chatBot)
+setTimeout(function(){SELECTOR.buttonDiv().style.display='none'
+SELECTOR.iframeWidgetDiv().style.opacity='1';UTILS.adjustWidgetOnScreen()},100)},}
+var STYLE={'.smk-altu-button-chat':function(type){var commonAttributes=`
+                position: fixed !important;
+                z-index: 999999999999999999999999999999999;
+                transition: opacity 400ms ease-out;
+                -webkit-transition: opacity 400ms ease-out;
+                -moz-transition: opacity 400ms ease-out;
+            `;var custom=CONFIGURATION.tag.floating_button&&CONFIGURATION.tag.floating_button.custom;return{custom:`.smk-altu-button-chat {
+                    ${commonAttributes}
+                    bottom: ${custom && CONFIGURATION.tag.floating_button.custom.icon_margin_bottom && CONFIGURATION.tag.floating_button.custom.icon_margin_bottom.value}${custom && CONFIGURATION.tag.floating_button.custom.icon_margin_bottom && CONFIGURATION.tag.floating_button.custom.icon_margin_bottom.unit};
+                    right: ${custom && CONFIGURATION.tag.floating_button.custom.icon_margin_right && CONFIGURATION.tag.floating_button.custom.icon_margin_right.value}${custom && CONFIGURATION.tag.floating_button.custom.icon_margin_right && CONFIGURATION.tag.floating_button.custom.icon_margin_right.unit};
+                    width: ${custom && CONFIGURATION.tag.floating_button.custom.icon_width && CONFIGURATION.tag.floating_button.custom.icon_width.value}${custom && CONFIGURATION.tag.floating_button.custom.icon_width && CONFIGURATION.tag.floating_button.custom.icon_width.unit};
+                    height: ${custom && CONFIGURATION.tag.floating_button.custom.icon_height && CONFIGURATION.tag.floating_button.custom.icon_height.value}${custom && CONFIGURATION.tag.floating_button.custom.icon_height && CONFIGURATION.tag.floating_button.custom.icon_height.unit};
+                }`,default:`.smk-altu-button-chat {
+                    ${commonAttributes}
+                    width: 64px;
+                    height: 64px;
+                    border-radius: 50%;
+                    background-color: ${(CONFIGURATION.tag.floating_button && CONFIGURATION.tag.floating_button.default && CONFIGURATION.tag.floating_button.default.color) || '#117EFF'};
+                    right: 25px;
+                    bottom: 25px;
+                    cursor: pointer;
+                }`}[type]},'.smk-altu-icon-chat':`.smk-altu-icon-chat {
+            position: absolute !important;
+            left: 15px;
+            top: 14px;
+            width: 35px;
+            background-color: ${CONFIGURATION.tag.floating_button && CONFIGURATION.tag.floating_button.default && CONFIGURATION.tag.floating_button.default.color};
+            transition: opacity 400ms;
+            -webkit-transition: opacity 400ms;
+            -moz-transition: opacity 400ms;
+            -o-transition: opacity 400ms
+        }`,'.smk-altu-chat-box':`.smk-altu-chat-box {
+            position: fixed !important;
+            right: ${CONFIGURATION.tag.measurements.spacing.margin_right.value + CONFIGURATION.tag.measurements.spacing.margin_right.unit};
+            bottom: ${CONFIGURATION.tag.measurements.spacing.margin_bottom.value + CONFIGURATION.tag.measurements.spacing.margin_bottom.unit};
+            width: 0px;
+            height: 0px;
+            border-radius: 15px;
+            background-color: transparent;
+            z-index: 999999999999999999999999999999999;
+            transition: opacity 400ms, height 400ms;
+            box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.25)
+            -webkit-transition: opacity 400ms, height 400ms;
+            -moz-transition: opacity 400ms, height 400ms;
+            -moz-box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.25);
+            -o-transition: opacity 400ms, height 400ms;
+        };`};var iframeClicked=!1;var listener=null;var MAX_BYTES_SEND_DATA_TO_CONTEXT=2752;var ALTUBOTS={sendDataToContext:function(data){if(typeof data!=='object'){console.error('Sent data must be an object!');return!1}
+var objectSize=new Blob(Object.entries(data)).size;if(objectSize>MAX_BYTES_SEND_DATA_TO_CONTEXT){console.error(`The provided object (actually with ${objectSize} bytes) exceeds the maximum ${MAX_BYTES_SEND_DATA_TO_CONTEXT} bytes limit! Please, adjust and try again`);return!1}
+if(listener){window.removeEventListener('message',listener,!1)}
+listener=function(event){if(event.data==='altuChatReady'){ALTUBOTS.postMessage(data)}};window.addEventListener('message',listener,!1);return!0},postMessage:function(message){var altuFrame=ALTUBOTS.getAltuFrame();if(altuFrame){altuFrame.contentWindow.postMessage(message,'*')}else{console.error('There is no valid iframe!')}},openChat:function(){if(!SELECTOR.iframeWidget()){console.error('Method cannot be processed because no iframe was found. Maybe you called it too soon, in which case, try again');return!1}
+if(SELECTOR.buttonDiv()){SELECTOR.buttonDiv().style.opacity='0'};SELECTOR.iframeWidgetDiv().style.display='unset';setTimeout(function(){if(SELECTOR.buttonDiv()){SELECTOR.buttonDiv().style.display='none'};SELECTOR.iframeWidgetDiv().style.opacity='1';UTILS.adjustWidgetOnScreen();SELECTOR.iframeWidget().setAttribute('src',CONFIGURATION.protocol+CONFIGURATION.chatBot)},100);return!0},closeChat:function(){if(!ALTUBOTS.getAltuFrame()){console.error('Method cannot be processed because no iframe was loaded');return!1}
+if(CONFIGURATION.showFloatingButton){SELECTOR.buttonDiv().style.display='unset'}
+SELECTOR.iframeWidgetDiv().style.opacity='0';setTimeout(function(){if(CONFIGURATION.showFloatingButton){SELECTOR.buttonDiv().style.opacity='1'}
+SELECTOR.iframeWidget().removeAttribute('src')
+SELECTOR.iframeWidgetDiv().style.display='none';UTILS.adjustWidgetOnScreen();document.activeElement.blur()},100);return!0},hideButton:function(){if(SELECTOR.buttonDiv()){SELECTOR.buttonDiv().style.display='none'
+SELECTOR.buttonDiv().style.opacity='0'}
+return!0},showButton:function(){if(SELECTOR.iframeWidgetDiv().style.display!=='none'){console.error('Method cannot be processed because the widget\'s iframe is open. Try again when it\'s closed');return!1}
+if(SELECTOR.buttonDiv()){SELECTOR.buttonDiv().style.display='unset'
+SELECTOR.buttonDiv().style.opacity='1'
+return!0}
+CREATE_ELEMENT.buttonDiv()
+if(CONFIGURATION.tag.floating_button.type==='custom'){CREATE_ELEMENT.customButtonIframe();SELECTOR.buttonDiv().addEventListener('mouseover',function(){iframeClicked=!0});SELECTOR.buttonDiv().addEventListener('mouseout',function(){iframeClicked=!1});window.addEventListener('blur',function(){if(iframeClicked){UTILS.openIframe()}})}else{CREATE_ELEMENT.defaultButtonImg();SELECTOR.buttonDiv().addEventListener('click',function(){UTILS.openIframe()})}
+return!0},getAltuFrame:function(){var iframe=SELECTOR.iframeWidget();return iframe&&(iframe.src.includes('altubots.com')||iframe.src.includes('altu.com.br')||iframe.src.includes('altu-dev.com.br')||iframe.src.includes('altu-local.com.br'))?iframe:null},};window.addEventListener('message',function(event){if(event.data==='altuCloseChat'){ALTUBOTS.closeChat()}},!1);window.altubots={sendDataToContext:ALTUBOTS.sendDataToContext,openChat:ALTUBOTS.openChat,closeChat:ALTUBOTS.closeChat,showButton:ALTUBOTS.showButton,hideButton:ALTUBOTS.hideButton}})(window)

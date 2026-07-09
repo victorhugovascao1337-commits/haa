@@ -1,0 +1,350 @@
+/* eslint-disable no-unused-expressions */
+!(function (e) {
+  function r(r) {
+    for (
+      var n, p, a = r[0], l = r[1], c = r[2], i = 0, s = [];
+      i < a.length;
+      i++
+    )
+      (p = a[i]),
+        Object.prototype.hasOwnProperty.call(o, p) && o[p] && s.push(o[p][0]),
+        (o[p] = 0);
+    for (n in l) Object.prototype.hasOwnProperty.call(l, n) && (e[n] = l[n]);
+    for (f && f(r); s.length; ) s.shift()();
+    return u.push.apply(u, c || []), t();
+  }
+  function t() {
+    for (var e, r = 0; r < u.length; r++) {
+      for (var t = u[r], n = !0, a = 1; a < t.length; a++) {
+        var l = t[a];
+        0 !== o[l] && (n = !1);
+      }
+      n && (u.splice(r--, 1), (e = p((p.s = t[0]))));
+    }
+    return e;
+  }
+  var n = {},
+    o = { 1: 0 },
+    u = [];
+  function p(r) {
+    if (n[r]) return n[r].exports;
+    var t = (n[r] = { i: r, l: !1, exports: {} });
+    return e[r].call(t.exports, t, t.exports, p), (t.l = !0), t.exports;
+  }
+  (p.m = e),
+    (p.c = n),
+    (p.d = function (e, r, t) {
+      p.o(e, r) || Object.defineProperty(e, r, { enumerable: !0, get: t });
+    }),
+    (p.r = function (e) {
+      "undefined" != typeof Symbol &&
+        Symbol.toStringTag &&
+        Object.defineProperty(e, Symbol.toStringTag, { value: "Module" }),
+        Object.defineProperty(e, "__esModule", { value: !0 });
+    }),
+    (p.t = function (e, r) {
+      if ((1 & r && (e = p(e)), 8 & r)) return e;
+      if (4 & r && "object" == typeof e && e && e.__esModule) return e;
+      var t = Object.create(null);
+      if (
+        (p.r(t),
+        Object.defineProperty(t, "default", { enumerable: !0, value: e }),
+        2 & r && "string" != typeof e)
+      )
+        for (var n in e)
+          p.d(
+            t,
+            n,
+            function (r) {
+              return e[r];
+            }.bind(null, n)
+          );
+      return t;
+    }),
+    (p.n = function (e) {
+      var r =
+        e && e.__esModule
+          ? function () {
+              return e.default;
+            }
+          : function () {
+              return e;
+            };
+      return p.d(r, "a", r), r;
+    }),
+    (p.o = function (e, r) {
+      return Object.prototype.hasOwnProperty.call(e, r);
+    }),
+    (p.p = "/");
+  var a = (this["webpackJsonpbn-search-page"] =
+      this["webpackJsonpbn-search-page"] || []),
+    l = a.push.bind(a);
+  (a.push = r), (a = a.slice());
+  for (var c = 0; c < a.length; c++) r(a[c]);
+  var f = l;
+  t();
+})([]);
+
+function deepMerge(obj1, obj2) {
+  const result = { ...obj1 };
+
+  for (const key in obj2) {
+    if (obj2.hasOwnProperty(key)) {
+      if (
+        typeof obj1[key] === "object" &&
+        typeof obj2[key] === "object" &&
+        !Array.isArray(obj2[key])
+      ) {
+        result[key] = deepMerge(obj1[key], obj2[key]);
+      } else {
+        result[key] = obj2[key];
+      }
+    }
+  }
+
+  return result;
+}
+
+function getAssets() {
+  return [
+      buildScript("https://c.usebeon.io/search-page/js/453.a1c5cac7.chunk.js"),
+      buildScript("https://c.usebeon.io/search-page/js/main.9fe6ce98.js"),
+      buildStyle("https://c.usebeon.io/search-page/css/main.82ff827a.css"),
+    ]
+}
+
+async function SearchPageLoader(root, anchors, search_term, custom = false) {
+  if (custom)
+    console.log(
+      "%cVersão customizada de carregamento da busca - Beon",
+      "color:blue"
+    );
+  try {
+    var assets = getAssets();
+    var ref = document.getElementById("bn-search-loader");
+
+    var tenantId = ref.getAttribute("data-bn-tenant-id");
+
+    var cachedData = sessionStorage.getItem("bn-search-response");
+    var data;
+
+    const isSandbox =
+      window.location.host === "search.staging.usebeon.io" ||
+      window.location.host === "search.usebeon.io";
+
+    if (!cachedData || isSandbox) {
+      data = await getDataFromTenant(tenantId);
+      sessionStorage.setItem("bn-search-response", JSON.stringify(data));
+    } else {
+      data = JSON.parse(cachedData);
+    }
+
+    var final_search_path =
+      "/" + data?.search?.frontend?.general?.searchPagePath;
+
+    if (!custom && final_search_path !== window.location.pathname) return;
+
+    const mergedData = deepMerge(data, window.bn_config_search_page);
+    window.bn_config_search_page = { ...mergedData };
+
+    if (root) window.bn_config_search_page.root = root;
+    window.bn_config_search_page.anchors = anchors;
+    window.bn_config_search_page.tenant_id = tenantId;
+    window.bn_config_search_page.search_term = search_term;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchKey = data?.search?.frontend?.general?.searchKey;
+
+    if (urlParams.get(searchKey)) {
+      window.bn_config_search_page.search_term = urlParams.get(searchKey);
+    }
+
+    if (urlParams.get("anchors[]")) {
+      window.bn_config_search_page.anchors = urlParams.getAll("anchors[]");
+    }
+
+    var cacheLoad = document.querySelectorAll("[data-beon-loaded=true]");
+
+    if (data && cacheLoad.length === 0) {
+      for (var asset of assets) ref.parentNode.insertBefore(asset, ref);
+    }
+  } catch (e) {
+    console.log(e);
+  }
+}
+
+async function SearchInputLoader(root) {
+  try {
+    var assets = getAssets();
+    var ref = document.getElementById("bn-search-loader");
+    var tenantId = ref.getAttribute("data-bn-tenant-id");
+
+    var cachedData = sessionStorage.getItem("bn-search-response");
+    var data;
+
+    const isSandbox =
+      window.location.host === "search.staging.usebeon.io" ||
+      window.location.host === "search.usebeon.io";
+
+    if (!cachedData || cachedData === "undefined" || isSandbox) {
+      data = await getDataFromTenant(tenantId);
+      sessionStorage.setItem("bn-search-response", JSON.stringify(data));
+    } else {
+      data = JSON.parse(cachedData);
+    }
+
+    const mergedData = deepMerge(data, window.bn_config_search_page);
+    window.bn_config_search_page = { ...mergedData };
+
+    window.bn_config_search_page.root =
+      mergedData?.search?.frontend?.general?.root;
+    window.bn_config_search_page.root_input =
+      mergedData?.search?.frontend?.general?.["root-input"];
+    window.bn_config_search_page.search_page_path =
+      mergedData?.search?.frontend?.general?.searchPagePath;
+
+    if (root) window.bn_config_search_page.root_input = root;
+    window.bn_config_search_page.tenant_id = tenantId;
+
+    if (!window.bn_config_search_page.search_page_path)
+      window.bn_config_search_page.search_page_path = "busca";
+
+    var cacheLoad = document.querySelectorAll("[data-beon-loaded=true]");
+
+    if (data && cacheLoad.length === 0) {
+      for (var asset of assets) ref.parentNode.insertBefore(asset, ref);
+    }
+  } catch (e) {
+    console.log(e);
+  }
+}
+
+function buildScript(src) {
+  var element = document.createElement("script");
+  element.setAttribute("type", "text/javascript");
+  element.setAttribute("src", src);
+  element.setAttribute("data-beon-loaded", "true");
+  element.setAttribute("async", true);
+  return element;
+}
+
+function buildStyle(src) {
+  var element = document.createElement("link");
+  element.setAttribute("rel", "stylesheet");
+  element.setAttribute("data-beon-loaded", "true");
+  element.setAttribute("href", src);
+  return element;
+}
+
+async function getDataFromTenant(tenantId) {
+  try {
+    const response = await fetch(
+      `https://search-api.production.usebeon.io/config/${tenantId}/`
+    );
+
+    if (response.status > 300) throw "Tenant not authorized";
+
+    const data = await response.json();
+
+    const isSandbox =
+      window.location.host === "search.staging.usebeon.io" ||
+      window.location.host === "search.usebeon.io";
+
+    if (!data?.search?.frontend?.general?.active && !isSandbox) {
+      sessionStorage.setItem("bn-search-off", true);
+    }
+
+    return data;
+  } catch (e) {
+    console.warn("[Bnly] Get data from tenant failed with", e);
+  }
+}
+
+function searchContainerCheck() {
+  window.beonlySearchContainerChecks = 0;
+
+  const recheck = () => {
+    if (window.beonlySearchContainerChecks >= 10) return;
+
+    window.beonlySearchContainerChecks += 1;
+
+    const searchContainer = document.querySelector(
+      ".bnly-search__page-container, .beon-showcase--search-container, .beon-notfound--title-container"
+    );
+
+    if (!searchContainer && window.beonMountSearchPage) {
+      window.beonMountSearchPage();
+    }
+
+    setTimeout(recheck, 1000);
+  };
+
+  setTimeout(recheck, 1000);
+}
+
+async function loadSearchComponent(root, anchors, search_term, retry = 0) {
+  function timeout(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+  if (window && window.beonUnmountSearchPage) window.beonUnmountSearchPage();
+  await SearchPageLoader(root, anchors, search_term);
+
+  const isSearchOff = sessionStorage.getItem("bn-search-off");
+  const isSandbox =
+    window.location.host === "search.staging.usebeon.io" ||
+    window.location.host === "search.usebeon.io";
+
+  if (retry <= 30 && !isSearchOff) {
+    if (window.beonMountSearchPage) {
+      window.beonMountSearchPage(root);
+
+      if (!isSandbox) {
+        searchContainerCheck();
+      }
+    } else {
+      await timeout(100);
+      loadSearchComponent(root, anchors, search_term, retry + 1);
+    }
+  }
+}
+
+async function loadSearchInputComponent(root, retry = 0) {
+  function timeout(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+  if (window && window.beonUnmountSearchInput) window.beonUnmountSearchInput();
+  await SearchInputLoader(root);
+
+  const isSearchOff = sessionStorage.getItem("bn-search-off");
+
+  if (retry <= 30 && !isSearchOff) {
+    if (window.beonMountSearchInput) {
+      window.beonMountSearchInput(root);
+    } else {
+      await timeout(100);
+      loadSearchInputComponent(root, retry + 1);
+    }
+  }
+}
+
+async function loadSearchComponentCustom(
+  root,
+  anchors,
+  search_term,
+  retry = 0
+) {
+  function timeout(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+  if (window && window.beonUnmountSearchPage) window.beonUnmountSearchPage();
+  await SearchPageLoader(root, anchors, search_term, true);
+  await timeout(500);
+  if (retry <= 6) {
+    if (window.beonMountSearchPage) {
+      window.beonMountSearchPage(root);
+    } else {
+      await timeout(500);
+      loadSearchComponentCustom(root, anchors, search_term, retry + 1);
+    }
+  }
+}

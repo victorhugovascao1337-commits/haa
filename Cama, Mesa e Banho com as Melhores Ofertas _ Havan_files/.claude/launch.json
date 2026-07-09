@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "havan-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["C:/Users/Vetz/Desktop/han/serve.py"],
+      "port": 8734
+    }
+  ]
+}
