@@ -65,6 +65,13 @@ fbq('track', 'PageView');
 /* esconde o carrinho do topo e o botao Adicionar ao carrinho */
 .minicart-wrapper, a.action.showcart { display: none !important; }
 button.action.tocart, .action.tocart, #product-addtocart-button { display: none !important; }
+/* botao Comprar agora com fundo azul */
+.havan-buynow-button button, button.action.redirect-to-cart {
+  background: #0c3ddd !important;
+  border-color: #0c3ddd !important;
+  color: #fff !important;
+}
+.havan-buynow-button button .text, button.action.redirect-to-cart .text { color: #fff !important; }
 </style>
 <!-- === /TRACKING === -->
 <script id="snapshot-click-guard">
